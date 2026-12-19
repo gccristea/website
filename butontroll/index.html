@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buton</title>
+<style>
+  html, body {
+    margin: 0; height: 100%; background: #111; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    -webkit-user-select: none; user-select: none;
+  }
+  #buton {
+    width: min(70vmin, 520px); height: min(70vmin, 520px);
+    border-radius: 50%; border: 12px solid #7a0000;
+    background: radial-gradient(circle at 35% 30%, #ff6b6b, #e00 55%, #a00);
+    color: #fff; font: 700 clamp(24px, 6vmin, 56px) system-ui, sans-serif;
+    letter-spacing: .05em; cursor: pointer;
+    box-shadow: 0 14px 0 #4a0000, 0 24px 50px rgba(0,0,0,.6);
+    transition: transform .05s, box-shadow .05s;
+    outline: none;
+  }
+  #buton.apasat, #buton:active {
+    transform: translateY(12px);
+    box-shadow: 0 2px 0 #4a0000, 0 8px 20px rgba(0,0,0,.6);
+  }
+</style>
+</head>
+<body>
+<button id="buton" autofocus>APASĂ</button>
+<audio id="sunet" src="buton.mp3" preload="auto"></audio>
+<script>
+  const buton = document.getElementById('buton');
+  const sunet = document.getElementById('sunet');
+
+  function suna() {
+    sunet.currentTime = 0;
+    sunet.volume = 1;
+    sunet.play().catch(() => {});
+    buton.classList.add('apasat');
+    setTimeout(() => buton.classList.remove('apasat'), 150);
+  }
+
+  buton.addEventListener('click', suna);
+
+  // Daca focusul nu e pe buton, Enter/Space merg oricum (folosit de Arduino).
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && document.activeElement !== buton) {
+      e.preventDefault();
+      suna();
+    }
+  });
+
+  window.addEventListener('load', () => buton.focus());
+</script>
+</body>
+</html>
